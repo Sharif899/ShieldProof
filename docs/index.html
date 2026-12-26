@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShieldProof Security Evidence Console</title>
+<meta name="description" content="ShieldProof defensive security evidence platform with a client side log analyser, media hash checker and defanged indicator view.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <img src="assets/cover.webp" alt="ShieldProof premium 3D cover with a glass shield, photo frame, video frame, fingerprint seal and hash chain" onerror="this.style.display='none'">
+  <div class="heroCopy">
+    <p class="eyebrow">Defensive security evidence</p>
+    <h1>ShieldProof</h1>
+    <p class="lede">Analyse security logs, verify image and video evidence, defang indicators and export a report you can check. Everything on this page runs in your browser. Nothing is uploaded.</p>
+    <div class="heroActions">
+      <button id="loadSample" type="button">Load synthetic sample</button>
+      <button id="runAnalysis" type="button" class="primary">Run analysis</button>
+      <a class="buttonLink" href="https://github.com/Sharif899/ShieldProof">View source</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="analyserTitle">
+    <h2 id="analyserTitle">Log analyser</h2>
+    <p>Paste JSON lines, a JSON list or CSV with timestamp, actor, action and outcome columns. The sample is synthetic and labelled. Accounts and addresses in the sample are fictional.</p>
+    <label for="logInput">Log input</label>
+    <textarea id="logInput" rows="12" spellcheck="false" placeholder="Paste synthetic or approved log records here"></textarea>
+    <div class="row">
+      <label>Brute force threshold <input id="bruteThreshold" type="number" min="2" max="100" value="5"></label>
+      <label>Export threshold MiB <input id="exportThreshold" type="number" min="1" max="10000" value="50"></label>
+      <label>Dormant days <input id="dormantDays" type="number" min="1" max="3650" value="45"></label>
+    </div>
+    <p id="status" role="status">Ready. Load the synthetic sample or paste approved logs.</p>
+    <div class="cards" id="summaryCards"></div>
+    <div id="findings"></div>
+    <div class="row">
+      <button id="downloadJson" type="button">Download JSON report</button>
+      <button id="downloadCsv" type="button">Download CSV findings</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="panel" aria-labelledby="mediaTitle">
+      <h2 id="mediaTitle">Media integrity</h2>
+      <p>Choose image or video files to compute SHA 256 hashes locally and spot exact duplicates in a batch. Files stay on this device.</p>
+      <label for="mediaFiles">Evidence files</label>
+      <input id="mediaFiles" type="file" multiple accept="image/*,video/*">
+      <div id="mediaResults"></div>
+    </article>
+
+    <article class="panel" aria-labelledby="indicatorTitle">
+      <h2 id="indicatorTitle">Indicators and secrets</h2>
+      <p>Paste text to extract indicators in defanged form and flag credential shaped values with redaction. Nothing is contacted or validated.</p>
+      <label for="indicatorInput">Text to inspect</label>
+      <textarea id="indicatorInput" rows="7" spellcheck="false" placeholder="Paste a ticket note or log excerpt"></textarea>
+      <button id="scanIndicators" type="button" class="primary">Scan text</button>
+      <div id="indicatorResults"></div>
+    </article>
+  </section>
+
+  <section class="panel" aria-labelledby="methodTitle">
+    <h2 id="methodTitle">Method and honest limits</h2>
+    <ul>
+      <li>Detections are deterministic rules over normalised events, so every finding can be reproduced from the source log.</li>
+      <li>Impossible travel is simplified to a country change with a short time gap. It is a triage signal, not geographic proof.</li>
+      <li>A hash proves a file matches the sealed record. It does not prove who created the file or what the image shows.</li>
+      <li>Secret scanning is local pattern matching with redaction. It never tests or transmits a discovered value.</li>
+      <li>The full Python platform adds syslog parsing, dependency manifest checks, password policy checks, audit chains and HTML reports.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>ShieldProof by Sherif Olabode. Defensive use only. Synthetic sample data is fictional.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
