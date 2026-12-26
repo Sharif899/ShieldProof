@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shieldproof"
+version = "1.0.0"
+description = "Defensive security evidence platform with log detection, media integrity and verifiable reports"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Sherif Olabode" }]
+keywords = ["security", "detection", "evidence", "integrity", "audit"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = []
+
+[project.scripts]
+shieldproof = "shieldproof.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Sharif899/ShieldProof"
+Repository = "https://github.com/Sharif899/ShieldProof"
+
+[tool.setuptools]
+packages = ["shieldproof"]
